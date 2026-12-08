@@ -1,10 +1,11 @@
 """Access to the UnderCover backend. The agent reaches everything through this API."""
 
+import os
 from typing import Any
 
 import httpx
 
-BACKEND_URL = "http://localhost:8000"
+BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
 
 
 def backend() -> httpx.Client:

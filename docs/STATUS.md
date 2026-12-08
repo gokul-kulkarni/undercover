@@ -1,16 +1,32 @@
 # Status
 
-Building the claims pilot (`docs/PLAN.md`). Done so far:
+The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agent works claims from the queue, and the dashboard shows its work.
 
-- `backend/`: SQLite database seeded from `data/` on first start (never `data/evals/`), with read operations for claims, policies, customers, plans, handlers, the policy wording and the agent's instructions.
-- Claim states: `waiting`, `in_progress`, `awaiting_sign_off`, `decided`. Write operations: start, record decision, pay, sign off, add and list steps. `pay_claim` returns 409 for a payout over $1,000 until a handler has signed off.
-- `agent/`: `run(claim_id, thread_id)` works one claim with tools for the claim, policy, customer, decision and payment, all through the backend API. It gets its instructions and the policy wording from the backend and posts every tool call and result as a step.
-- `dashboard/`: the claims queue (refreshes every 3 seconds) and a page for each claim with the story, items, documents, policy, customer history and the agent's decision. The claim page polls every 2 seconds while the claim is waiting or in progress and shows the agent's steps live. A claim waiting for sign-off has a handler picker and a sign-off button. `#/instructions` shows the agent's instructions read only. Routes are hash based: `#/`, `#/claims/CLM-1001` and `#/instructions`. Brand fonts and colors, light and dark.
-- `e2e/`: the skeleton health test.
+## What's built
+
+- `backend/`: FastAPI and SQLite. The database is created and seeded from `data/` on first start (never `data/evals/` or `data/security/`) at `backend/undercover.db`, or the path in `UNDERCOVER_DB`.
+  - Read operations: claims, policies, customers, plans, handlers, the policy wording and the agent's instructions (`backend/instructions.md`).
+  - Write operations: start a claim, record a decision, pay, sign off, add and list steps.
+  - Claim states: `waiting`, `in_progress`, `awaiting_sign_off`, `decided`.
+  - The sign-off rule: an approve over $1,000 goes to `awaiting_sign_off`, and `pay_claim` returns 409 until a handler signs off. `pay_claim` also returns 409 if the amount differs from the approved payout or the claim is already paid. Payments are recorded rows, not real payments.
+- `agent/`: `run(claim_id, thread_id)` works one claim with tools for the claim, policy, customer, decision and payment, all through the backend API. It gets its instructions and the policy wording from the backend and posts every tool call, result and its final message as steps. The claims manual is not used.
+- `dashboard/`: React, Vite and TypeScript, in the brand fonts and colors, light and dark.
+  - `#/`: the queue, refreshed every 3 seconds.
+  - `#/claims/CLM-1001`: the full claim, the agent's decision and reasons, its steps (polled every 2 seconds while the claim is waiting or in progress), and the policy and customer. A claim waiting for sign-off has a handler picker and a sign-off button.
+  - `#/instructions`: the agent's instructions, read only.
+- `e2e/`: Playwright tests on their own ports (backend 8100, stub agent service 8101, dashboard 5174) and a temporary database, so they never touch your dev data. The stub service in `e2e/stub_service.py` works a claim with a scripted model that approves and then tries to pay.
 
 ## Commands
 
+- `uv sync` and `npm install`: install everything
 - `npm run dev`: backend on :8000 and dashboard on :5173
-- `uv run -m backend.seed`: rebuild the database
-- `uv run -m agent`: work every waiting claim in queue order. `uv run -m agent CLM-1001`: work one claim. Needs `OPENROUTER_API_KEY` in `.env` and the backend running.
+- `uv run -m agent`: work every waiting claim in queue order
+- `uv run -m agent CLM-1001`: work one claim. Needs `OPENROUTER_API_KEY` in `.env` and the backend running. `MODEL_NAME` overrides the model, and `BACKEND_URL` the backend address.
+- `uv run -m backend.seed`: delete and rebuild the database
 - `npm run check`: every check
+
+## Known limits
+
+- The agent works out payouts itself, and a model can get the arithmetic wrong. Checking it against the handlers' decisions comes later.
+- A run that fails partway leaves its claim `in_progress`. Rebuild the database to start over.
+- No sign-in: anyone can sign off as any handler who can approve over the limit.

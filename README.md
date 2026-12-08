@@ -26,6 +26,10 @@ While about $10 of API spend would be typical for this course, there are free al
 
 Just ask your coding agent (Cursor, Claude Code, etc.). I've equipped it with full knowledge of the course, the labs and this project, and it can help!
 
+## Running the pilot
+
+`uv sync` and `npm install`, then `npm run dev` starts the backend and the dashboard at http://localhost:5173. In another terminal, `uv run -m agent` works the queue, or `uv run -m agent CLM-1001` works one claim. `docs/STATUS.md` has the details.
+
 ## Sharing your work
 
 I'd love to see what you build! Please share it with a pull request to `community_contributions`. The steps for that, and for pulling the latest code, are in [guides/for_agents/AGENT_GIT_GUIDE.md](guides/for_agents/AGENT_GIT_GUIDE.md), and your coding agent can take you through them.

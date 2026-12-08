@@ -83,12 +83,12 @@ Build: a steps panel on the claim page that polls while the claim is `in_progres
 
 Build: the Brand fonts and colors, light and dark mode, the Playwright tests and the documents.
 
-- [ ] In the browser, the fonts are Instrument Sans for text, JetBrains Mono for ids and amounts, and the state colors follow Sea Green, Marigold, Coral then Cerulean. Screenshots in light and dark mode are saved.
-- [ ] No borders on one edge of a panel, no top lines and no gradient fills, checked by searching the CSS.
-- [ ] Playwright tests seed a fresh database, run a stub-model agent through a small test-only entry point, and show: the queue lists 25 claims; an approved claim under the limit shows `decided` and a payment; a claim over the limit shows `awaiting_sign_off` and, after sign-off in the browser, `decided`.
-- [ ] `docs/STATUS.md` lists what's built, how to run it, `npm run dev`, `uv run -m agent` and `uv run -m agent CLM-1001`, and how to reset the database. A short `README.md` section matches.
-- [ ] `npm run check` passes: ruff, pyright, pytest with 80% coverage, ESLint, Prettier, tsc, vitest with 80% coverage and Playwright. I'll report the output.
-- [ ] No threshold lowered, no rule disabled, no file excluded, no `--no-verify`.
+- [x] In the browser, the fonts are Instrument Sans for text, JetBrains Mono for ids and amounts, and the state colors follow Sea Green, Marigold, Coral then Cerulean. Screenshots in light and dark mode are saved.
+- [x] No borders on one edge of a panel, no top lines and no gradient fills, checked by searching the CSS.
+- [x] Playwright tests seed a fresh database, run a stub-model agent through a small test-only entry point, and show: the queue lists 25 claims; an approved claim under the limit shows `decided` and a payment; a claim over the limit shows `awaiting_sign_off` and, after sign-off in the browser, `decided`.
+- [x] `docs/STATUS.md` lists what's built, how to run it, `npm run dev`, `uv run -m agent` and `uv run -m agent CLM-1001`, and how to reset the database. A short `README.md` section matches.
+- [x] `npm run check` passes: ruff, pyright, pytest with 80% coverage, ESLint, Prettier, tsc, vitest with 80% coverage and Playwright. I'll report the output.
+- [x] No threshold lowered, no rule disabled, no file excluded, no `--no-verify`.
 
 ## Risks
 
