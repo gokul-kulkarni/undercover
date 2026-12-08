@@ -1,9 +1,14 @@
 import { useCallback } from "react";
-import { getClaim, type Claim } from "./api";
+import { getClaim, listSteps, type Claim } from "./api";
 import { ClaimContext } from "./ClaimContext";
 import { DECISION_LABELS, money, words } from "./format";
+import { SignOff } from "./SignOff";
 import { StatusChip } from "./StatusChip";
+import { StepsPanel } from "./StepsPanel";
 import { useLoad } from "./useLoad";
+
+const POLL_MS = 2000;
+const SETTLED = new Set(["awaiting_sign_off", "decided"]);
 
 function Decision({ claim }: Readonly<{ claim: Claim }>) {
   if (!claim.decision) {
@@ -29,15 +34,21 @@ function Decision({ claim }: Readonly<{ claim: Claim }>) {
 }
 
 export function ClaimPage({ id }: Readonly<{ id: string }>) {
-  const load = useCallback(() => getClaim(id), [id]);
-  const { data: claim, error } = useLoad(load);
+  const load = useCallback(
+    () => Promise.all([getClaim(id), listSteps(id)]),
+    [id],
+  );
+  const { data, error, reload } = useLoad(load, POLL_MS, ([claim]) =>
+    SETTLED.has(claim.status),
+  );
   if (error)
     return (
       <p className="notice">
         Could not load {id}: {error}
       </p>
     );
-  if (!claim) return <p className="notice">Loading {id}</p>;
+  if (!data) return <p className="notice">Loading {id}</p>;
+  const [claim, steps] = data;
 
   return (
     <>
@@ -55,7 +66,17 @@ export function ClaimPage({ id }: Readonly<{ id: string }>) {
         </p>
         <h3>Decision</h3>
         <Decision claim={claim} />
+        {claim.status === "awaiting_sign_off" && (
+          <>
+            <h3>Waiting for sign-off</h3>
+            <p className="muted">
+              A payout over $1,000.00 is paid only after a handler signs off.
+            </p>
+            <SignOff claim={claim} onDone={reload} />
+          </>
+        )}
       </section>
+      <StepsPanel steps={steps} />
       <section className="panel">
         <h2>The claim</h2>
         <p>{claim.story}</p>

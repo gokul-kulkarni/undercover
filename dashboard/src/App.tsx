@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ClaimPage } from "./ClaimPage";
+import { InstructionsPage } from "./InstructionsPage";
 import { QueuePage } from "./QueuePage";
 
 function useHash() {
@@ -32,6 +33,10 @@ export function App() {
   const backend = useBackendStatus();
   const claimId = /^#\/claims\/(.+)$/.exec(hash)?.[1];
 
+  let page = <QueuePage />;
+  if (hash === "#/instructions") page = <InstructionsPage />;
+  else if (claimId) page = <ClaimPage key={claimId} id={claimId} />;
+
   return (
     <>
       <header>
@@ -39,11 +44,13 @@ export function App() {
           UnderCover
         </a>
         <span className="tagline">Claims, worked straight through.</span>
+        <nav>
+          <a href="#/">Queue</a>
+          <a href="#/instructions">Instructions</a>
+        </nav>
         <span className="mono backend">Backend: {backend}</span>
       </header>
-      <main>
-        {claimId ? <ClaimPage key={claimId} id={claimId} /> : <QueuePage />}
-      </main>
+      <main>{page}</main>
     </>
   );
 }

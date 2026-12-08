@@ -73,11 +73,11 @@ Build: a typed API client, the queue page, and the claim page with the customer,
 
 Build: a steps panel on the claim page that polls while the claim is `in_progress`, a read-only instructions page, and the sign-off control with the handler picker.
 
-- [ ] A Vitest test shows new steps appear in order as the polled data changes, and polling stops when the claim is no longer `in_progress`.
-- [ ] In the browser, running `uv run -m agent CLM-1001` shows steps arriving on the open claim page without a reload.
-- [ ] The instructions page shows the text from `GET /api/instructions` with no editing control, checked in the browser.
-- [ ] A claim in `awaiting_sign_off` shows a sign-off button and handler picker, and a test shows clicking it moves the claim to `decided` with a payment.
-- [ ] The sign-off button does not appear on claims in any other state, tested.
+- [x] A Vitest test shows new steps appear in order as the polled data changes, and polling stops when the claim is no longer `in_progress`.
+- [x] In the browser, running `uv run -m agent CLM-1001` shows steps arriving on the open claim page without a reload.
+- [x] The instructions page shows the text from `GET /api/instructions` with no editing control, checked in the browser.
+- [x] A claim in `awaiting_sign_off` shows a sign-off button and handler picker, and a test shows clicking it moves the claim to `decided` with a payment.
+- [x] The sign-off button does not appear on claims in any other state, tested.
 
 ## Phase 6: Brand, end-to-end tests and docs
 
