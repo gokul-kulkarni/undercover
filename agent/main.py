@@ -2,35 +2,20 @@
 
 import os
 
-import httpx
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain_core.language_models import BaseChatModel
-from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 from pydantic import SecretStr
 
+from agent.client import call
+from agent.steps import StepLogger
+from agent.tools import TOOLS
+
 load_dotenv(override=True)
 
-BACKEND_URL = "http://localhost:8000"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6-luna"
-SYSTEM_PROMPT = """You are the UnderCover Agent.
-Check that the backend is running, then say hello."""
-
-
-def backend() -> httpx.Client:
-    """Return a client for the UnderCover backend."""
-    return httpx.Client(base_url=BACKEND_URL, timeout=10)
-
-
-@tool
-def check_backend() -> str:
-    """Check whether the UnderCover backend is running."""
-    with backend() as client:
-        response = client.get("/api/health")
-    response.raise_for_status()
-    return response.json()["status"]
 
 
 def model() -> ChatOpenAI:
@@ -44,13 +29,22 @@ def model() -> ChatOpenAI:
     )
 
 
+def system_prompt() -> str:
+    """Build the prompt from the backend's instructions and the policy wording."""
+    instructions = call("GET", "/api/instructions")["text"]
+    wording = call("GET", "/api/policy-wording")["text"]
+    return f"{instructions}\n\n# Policy wording\n\n{wording}"
+
+
 def run(claim_id: str, thread_id: str, llm: BaseChatModel | None = None) -> str:
-    """Run the agent on one claim and return its final reply."""
-    agent = create_agent(
-        llm or model(), tools=[check_backend], system_prompt=SYSTEM_PROMPT
-    )
+    """Work one claim and return the agent's final reply."""
+    call("POST", f"/api/claims/{claim_id}/start")
+    logger = StepLogger(claim_id, thread_id)
+    agent = create_agent(llm or model(), tools=TOOLS, system_prompt=system_prompt())
     result = agent.invoke(
         {"messages": [{"role": "user", "content": f"Claim {claim_id}"}]},
-        config={"configurable": {"thread_id": thread_id}},
+        config={"configurable": {"thread_id": thread_id}, "callbacks": [logger]},
     )
-    return result["messages"][-1].text
+    reply = result["messages"][-1].text
+    logger.log("message", reply)
+    return reply

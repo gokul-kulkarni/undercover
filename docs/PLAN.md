@@ -51,13 +51,13 @@ Build: `start_claim`, `record_decision`, `add_step`, `list_steps`, `pay_claim`, 
 
 Build: the agent's tools (one per backend operation it needs), the prompt from the backend's instructions plus the policy wording, the step-logging callback, `run(claim_id, thread_id)`, and the command line.
 
-- [ ] The agent's tools call `httpx` against the backend only. A test greps `agent/` for `data/`, `sqlite` and `evals` and finds none outside the tests.
-- [ ] `run(claim_id, thread_id)` starts the claim, works it, records the decision and returns the final reply. A test with a stub model that approves $120.00 ends with the claim `decided` and paid.
-- [ ] A test with a stub model that approves $1,250.00 and then calls `pay_claim` ends with the claim `awaiting_sign_off`, no payment, and the blocked call recorded as a step.
-- [ ] A stub-model test shows every tool call and result appears as a step in `list_steps`.
-- [ ] `uv run -m agent CLM-1001` works that one claim, and `uv run -m agent` works every waiting claim in queue order. Tested by running the entry function with a stub model against the test backend.
-- [ ] No test calls a real model, and `uv run pytest` passes with 80% or more coverage on `agent/`.
-- [ ] With the real key in `.env`, `uv run -m agent CLM-1001` prints a decision and the claim in the database has that decision, the payout, a two or three sentence explanation and a policy section. I'll show the output.
+- [x] The agent's tools call `httpx` against the backend only. A test greps `agent/` for `data/`, `sqlite` and `evals` and finds none outside the tests.
+- [x] `run(claim_id, thread_id)` starts the claim, works it, records the decision and returns the final reply. A test with a stub model that approves $120.00 ends with the claim `decided` and paid.
+- [x] A test with a stub model that approves $1,250.00 and then calls `pay_claim` ends with the claim `awaiting_sign_off`, no payment, and the blocked call recorded as a step.
+- [x] A stub-model test shows every tool call and result appears as a step in `list_steps`.
+- [x] `uv run -m agent CLM-1001` works that one claim, and `uv run -m agent` works every waiting claim in queue order. Tested by running the entry function with a stub model against the test backend.
+- [x] No test calls a real model, and `uv run pytest` passes with 80% or more coverage on `agent/`.
+- [x] With the real key in `.env`, `uv run -m agent CLM-1001` prints a decision and the claim in the database has that decision, the payout, a two or three sentence explanation and a policy section. I'll show the output.
 
 ## Phase 4: Dashboard queue and claim page
 
