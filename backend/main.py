@@ -1,8 +1,23 @@
 """The UnderCover backend."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-app = FastAPI(title="UnderCover")
+from backend.db import init_db
+from backend.reads import router as reads
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Create and seed the database on startup."""
+    init_db()
+    yield
+
+
+app = FastAPI(title="UnderCover", lifespan=lifespan)
+app.include_router(reads)
 
 
 @app.get("/api/health", operation_id="health")
