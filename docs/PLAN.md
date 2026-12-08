@@ -63,11 +63,11 @@ Build: the agent's tools (one per backend operation it needs), the prompt from t
 
 Build: a typed API client, the queue page, and the claim page with the customer, policy, items, documents and decision.
 
-- [ ] `npm run check:ts` passes with 80% or more coverage, strict mode, no `any`.
-- [ ] Vitest tests show the queue lists every claim with its state, and the claim page shows the story, items, documents, the decision, the payout in dollars such as `$1,250.00` and the reasons.
-- [ ] In the browser (Playwright MCP): `localhost:5173` shows 25 claims, each with its state, and a screenshot is saved to `e2e/test-results/`.
-- [ ] In the browser, clicking CLM-1001 opens its page with the full claim, and a decided claim shows its decision and reasons.
-- [ ] The backend-up check from the skeleton still shows on the page, or the e2e test is updated to the new page.
+- [x] `npm run check:ts` passes with 80% or more coverage, strict mode, no `any`.
+- [x] Vitest tests show the queue lists every claim with its state, and the claim page shows the story, items, documents, the decision, the payout in dollars such as `$1,250.00` and the reasons.
+- [x] In the browser (Playwright MCP): `localhost:5173` shows 25 claims, each with its state, and a screenshot is saved to `e2e/test-results/`.
+- [x] In the browser, clicking CLM-1001 opens its page with the full claim, and a decided claim shows its decision and reasons.
+- [x] The backend-up check from the skeleton still shows on the page, or the e2e test is updated to the new page.
 
 ## Phase 5: Live steps, instructions and sign-off
 
