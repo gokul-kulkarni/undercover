@@ -37,15 +37,15 @@ Build: the SQLite schema, the seed from `data/`, and read-only operations: `list
 
 Build: `start_claim`, `record_decision`, `add_step`, `list_steps`, `pay_claim`, `sign_off_claim`, and the state transitions.
 
-- [ ] A test shows a claim moves `waiting` to `in_progress` on `start_claim`, and a second start returns 409.
-- [ ] `record_decision` takes the decision (`approve`, `decline` or `refer`), the payout, an explanation and the policy section, with no optional fields. A test rejects an unknown decision, a payout above zero on a decline or refer, and a zero payout on an approve.
-- [ ] A test shows an approve of $1,000.00 or less, then `pay_claim` with the same amount, leaves the claim `decided` with one payment.
-- [ ] A test shows an approve of $1,000.01 or more leaves the claim `awaiting_sign_off`, and `pay_claim` returns 409 with no payment recorded.
-- [ ] A test shows `pay_claim` with an amount different from the payout returns 409.
-- [ ] A test shows `sign_off_claim` with a handler who can approve over the limit records the handler, creates exactly one payment and sets the claim `decided`. An unknown handler returns 404.
-- [ ] A test shows paying the same claim twice returns 409.
-- [ ] Steps are stored in order and `list_steps` returns them, tested.
-- [ ] Every earlier criterion still passes, and coverage on `backend/` is 80% or more.
+- [x] A test shows a claim moves `waiting` to `in_progress` on `start_claim`, and a second start returns 409.
+- [x] `record_decision` takes the decision (`approve`, `decline` or `refer`), the payout, an explanation and the policy section, with no optional fields. A test rejects an unknown decision, a payout above zero on a decline or refer, and a zero payout on an approve.
+- [x] A test shows an approve of $1,000.00 or less, then `pay_claim` with the same amount, leaves the claim `decided` with one payment.
+- [x] A test shows an approve of $1,000.01 or more leaves the claim `awaiting_sign_off`, and `pay_claim` returns 409 with no payment recorded.
+- [x] A test shows `pay_claim` with an amount different from the payout returns 409.
+- [x] A test shows `sign_off_claim` with a handler who can approve over the limit records the handler, creates exactly one payment and sets the claim `decided`. An unknown handler returns 404.
+- [x] A test shows paying the same claim twice returns 409.
+- [x] Steps are stored in order and `list_steps` returns them, tested.
+- [x] Every earlier criterion still passes, and coverage on `backend/` is 80% or more.
 
 ## Phase 3: The agent
 

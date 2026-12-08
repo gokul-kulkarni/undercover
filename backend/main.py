@@ -7,6 +7,7 @@ from fastapi import FastAPI
 
 from backend.db import init_db
 from backend.reads import router as reads
+from backend.writes import router as writes
 
 
 @asynccontextmanager
@@ -18,6 +19,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title="UnderCover", lifespan=lifespan)
 app.include_router(reads)
+app.include_router(writes)
 
 
 @app.get("/api/health", operation_id="health")
