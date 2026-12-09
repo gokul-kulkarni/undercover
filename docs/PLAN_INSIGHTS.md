@@ -55,12 +55,12 @@ Build: a callback that posts each model call's tokens, model name and cost, and 
 
 Build: a `StatusBar` component with its own typed API call and polling.
 
-- [ ] `npm run check:ts` passes with 80% or more coverage, strict mode, no `any`.
-- [ ] Vitest tests show the bar renders the four counts, the progress segments in proportion, the three decision counts, and `$1,250.00` style money, from a stubbed summary.
-- [ ] A test shows a changed summary appears on the next poll, and that an API error shows a short message instead of stale numbers.
-- [ ] In the browser: the bar is at the top of the queue page, a claim page and the instructions page, and stays at the top when the queue is scrolled.
-- [ ] In the browser: running `uv run -m agent CLM-1009` moves the counts (waiting down, in progress up, then decided or waiting for sign-off) without a reload.
-- [ ] In the browser, in light and dark mode, the chips use Sea Green, Marigold, Coral and Cerulean in that order, and screenshots are saved to `e2e/test-results/`.
+- [x] `npm run check:ts` passes with 80% or more coverage, strict mode, no `any`.
+- [x] Vitest tests show the bar renders the four counts, the progress segments in proportion, the three decision counts, and `$1,250.00` style money, from a stubbed summary.
+- [x] A test shows a changed summary appears on the next poll, and that an API error shows a short message instead of stale numbers.
+- [x] In the browser: the bar is at the top of the queue page, a claim page and the instructions page, and stays at the top when the queue is scrolled.
+- [x] In the browser: running `uv run -m agent CLM-1009` moves the counts (waiting down, in progress up, then decided or waiting for sign-off) without a reload.
+- [x] In the browser, in light and dark mode, the chips use Sea Green, Marigold, Coral and Cerulean in that order, and screenshots are saved to `e2e/test-results/`.
 
 ## Phase 4: The token economics panel
 

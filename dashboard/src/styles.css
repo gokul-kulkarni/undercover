@@ -269,3 +269,62 @@ select {
 .instructions {
   white-space: pre-wrap;
 }
+
+.statusbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1.5rem 0;
+  background: var(--page);
+}
+
+.statusbar {
+  display: grid;
+  gap: 0.6rem;
+  background: var(--panel);
+  border-radius: 1rem;
+  padding: 0.75rem 1.25rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.statusbar .states,
+.statusbar .figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+.statusbar .states {
+  gap: 0.5rem;
+}
+
+.statusbar .figures {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.progress {
+  display: flex;
+  height: 0.6rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--stripe);
+}
+
+.segment.waiting {
+  background: var(--sea-green);
+}
+
+.segment.in_progress {
+  background: var(--marigold);
+}
+
+.segment.awaiting_sign_off {
+  background: var(--coral);
+}
+
+.segment.decided {
+  background: var(--cerulean);
+}

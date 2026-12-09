@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { Claim, ClaimSummary, Customer, Policy } from "./api";
+import type { Claim, ClaimSummary, Customer, Policy, Summary } from "./api";
 
 export const SUMMARY: ClaimSummary = {
   claim_id: "CLM-1001",
@@ -91,3 +91,11 @@ export function mockApi(routes: Record<string, unknown>) {
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
+
+export const SUMMARY_TOTALS: Summary = {
+  total: 25,
+  by_status: { waiting: 17, in_progress: 1, awaiting_sign_off: 1, decided: 6 },
+  by_decision: { approve: 7, decline: 1, refer: 0 },
+  paid_total: 1792,
+  awaiting_sign_off_total: 3750.5,
+};

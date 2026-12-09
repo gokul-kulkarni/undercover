@@ -7,7 +7,14 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "./App";
-import { CLAIM, CUSTOMER, mockApi, POLICY, SUMMARY } from "./testing";
+import {
+  CLAIM,
+  CUSTOMER,
+  mockApi,
+  POLICY,
+  SUMMARY,
+  SUMMARY_TOTALS,
+} from "./testing";
 
 beforeEach(() => {
   window.location.hash = "";
@@ -20,6 +27,7 @@ afterEach(() => {
 
 const ROUTES = {
   "GET /api/health": { status: "ok" },
+  "GET /api/summary": SUMMARY_TOTALS,
   "GET /api/claims": [
     SUMMARY,
     {
@@ -103,8 +111,9 @@ it("shows a decided claim with its decision and reasons", async () => {
     "GET /api/policies/POL-2001": { ...POLICY, add_ons: [] },
   });
   render(<App />);
-  expect(await screen.findByText("Approved")).toBeDefined();
-  expect(screen.getByText("$1,250.00")).toBeDefined();
+  const main = within(screen.getByRole("main"));
+  expect(await main.findByText("Approved")).toBeDefined();
+  expect(main.getByText("$1,250.00")).toBeDefined();
   expect(screen.getByText("Covered in full.")).toBeDefined();
   expect(screen.getByText("Section 3, Trip Delay")).toBeDefined();
   expect(screen.getByText("HND-01")).toBeDefined();

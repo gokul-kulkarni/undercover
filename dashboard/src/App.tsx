@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ClaimPage } from "./ClaimPage";
 import { InstructionsPage } from "./InstructionsPage";
 import { QueuePage } from "./QueuePage";
+import { StatusBar } from "./StatusBar";
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -39,6 +40,7 @@ export function App() {
 
   return (
     <>
+      <StatusBar />
       <header>
         <a href="#/" className="brand">
           UnderCover

@@ -12,6 +12,7 @@ The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agen
   - The sign-off rule: an approve over $1,000 goes to `awaiting_sign_off`, and `pay_claim` returns 409 until a handler signs off. `pay_claim` also returns 409 if the amount differs from the approved payout or the claim is already paid. Payments are recorded rows, not real payments.
 - `agent/`: `run(claim_id, thread_id)` works one claim with tools for the claim, policy, customer, decision and payment, all through the backend API. It gets its instructions and the policy wording from the backend and posts every tool call, result and its final message as steps. It also posts the tokens, model and cost of every model call as usage (OpenRouter returns the cost, with 0 when a response has none). The claims manual is not used.
 - `dashboard/`: React, Vite and TypeScript, in the brand fonts and colors, light and dark.
+  - A status bar at the top of every page, always in view: a count for each state in the brand colors, a progress bar, approved, declined and referred counts, money paid and money waiting for sign-off. It refreshes every 3 seconds.
   - `#/`: the queue, refreshed every 3 seconds.
   - `#/claims/CLM-1001`: the full claim, the agent's decision and reasons, its steps (polled every 2 seconds while the claim is waiting or in progress), and the policy and customer. A claim waiting for sign-off has a handler picker and a sign-off button.
   - `#/instructions`: the agent's instructions, read only.

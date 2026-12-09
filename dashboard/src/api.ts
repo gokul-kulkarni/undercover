@@ -117,3 +117,26 @@ export const signOff = (claimId: string, handlerId: string) =>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ handler_id: handlerId }),
   });
+
+export interface Summary {
+  total: number;
+  by_status: Record<Status, number>;
+  by_decision: Record<Decision, number>;
+  paid_total: number;
+  awaiting_sign_off_total: number;
+}
+
+export interface Usage {
+  calls: number;
+  claims_worked: number;
+  input_tokens: number;
+  output_tokens: number;
+  total_tokens: number;
+  cost: number;
+  average_tokens_per_claim: number;
+  average_cost_per_claim: number;
+  estimated_cost_to_clear_queue: number;
+}
+
+export const getSummary = () => request<Summary>("/api/summary");
+export const getUsage = () => request<Usage>("/api/usage");
