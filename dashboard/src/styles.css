@@ -84,7 +84,7 @@ nav {
 main {
   max-width: 64rem;
   margin: 0 auto;
-  padding: 0 1.5rem 3rem;
+  padding: 0 1.5rem 16rem;
   display: grid;
   gap: 1.25rem;
 }
@@ -327,4 +327,46 @@ select {
 
 .segment.decided {
   background: var(--cerulean);
+}
+
+.token-panel {
+  position: fixed;
+  left: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  width: 22rem;
+  max-width: calc(100vw - 3rem);
+  background: var(--panel);
+  border-radius: 1rem;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.token-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.token-panel p {
+  margin: 0.5rem 0 0;
+}
+
+.token-panel dl {
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.3rem 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.token-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button.quiet {
+  background: var(--stripe);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
 }

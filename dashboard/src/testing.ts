@@ -1,5 +1,12 @@
 import { vi } from "vitest";
-import type { Claim, ClaimSummary, Customer, Policy, Summary } from "./api";
+import type {
+  Claim,
+  ClaimSummary,
+  Customer,
+  Policy,
+  Summary,
+  Usage,
+} from "./api";
 
 export const SUMMARY: ClaimSummary = {
   claim_id: "CLM-1001",
@@ -98,4 +105,16 @@ export const SUMMARY_TOTALS: Summary = {
   by_decision: { approve: 7, decline: 1, refer: 0 },
   paid_total: 1792,
   awaiting_sign_off_total: 3750.5,
+};
+
+export const USAGE: Usage = {
+  calls: 5,
+  claims_worked: 2,
+  input_tokens: 15659,
+  output_tokens: 324,
+  total_tokens: 15983,
+  cost: 0.00044989,
+  average_tokens_per_claim: 7991.5,
+  average_cost_per_claim: 0.00022494,
+  estimated_cost_to_clear_queue: 0.0123,
 };

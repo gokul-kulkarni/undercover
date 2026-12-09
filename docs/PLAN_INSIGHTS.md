@@ -66,12 +66,12 @@ Build: a `StatusBar` component with its own typed API call and polling.
 
 Build: a `TokenPanel` component fixed at the bottom left, with a collapse button.
 
-- [ ] Vitest tests show the panel renders tokens in and out, the cost, the claims worked, both averages and the estimate from a stubbed usage response. Small costs show enough digits to be useful, such as `$0.0123`, not `$0.01`.
-- [ ] A test shows the empty state, with no usage yet, reads as "No usage yet" and not as zeros that look like free runs.
-- [ ] A test shows the collapse button hides the numbers and the label stays, and clicking again restores them.
-- [ ] In the browser: the panel sits at the bottom left of the queue and claim pages, and does not hide the last rows of the queue when you scroll to the bottom.
-- [ ] In the browser, after running the agent on a claim, the numbers match `curl localhost:8000/api/usage`.
-- [ ] Light and dark mode screenshots are saved. No outlines, no gradients, JetBrains Mono for numbers.
+- [x] Vitest tests show the panel renders tokens in and out, the cost, the claims worked, both averages and the estimate from a stubbed usage response. Small costs show enough digits to be useful, such as `$0.0123`, not `$0.01`.
+- [x] A test shows the empty state, with no usage yet, reads as "No usage yet" and not as zeros that look like free runs.
+- [x] A test shows the collapse button hides the numbers and the label stays, and clicking again restores them.
+- [x] In the browser: the panel sits at the bottom left of the queue and claim pages, and does not hide the last rows of the queue when you scroll to the bottom.
+- [x] In the browser, after running the agent on a claim, the numbers match `curl localhost:8000/api/usage`.
+- [x] Light and dark mode screenshots are saved. No outlines, no gradients, JetBrains Mono for numbers.
 
 ## Phase 5: End-to-end tests and docs
 

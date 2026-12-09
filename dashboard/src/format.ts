@@ -21,3 +21,20 @@ export const DECISION_LABELS: Record<Decision, string> = {
 };
 
 export const words = (value: string) => value.replaceAll("_", " ");
+
+const counts = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+export const tokens = (amount: number) => counts.format(amount);
+
+// Model calls cost fractions of a cent, so small amounts need more digits.
+export function preciseMoney(amount: number) {
+  let digits = 2;
+  if (amount > 0 && amount < 0.01) digits = 5;
+  else if (amount > 0 && amount < 1) digits = 4;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(amount);
+}

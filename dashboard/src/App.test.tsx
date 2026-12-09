@@ -14,6 +14,7 @@ import {
   POLICY,
   SUMMARY,
   SUMMARY_TOTALS,
+  USAGE,
 } from "./testing";
 
 beforeEach(() => {
@@ -28,6 +29,7 @@ afterEach(() => {
 const ROUTES = {
   "GET /api/health": { status: "ok" },
   "GET /api/summary": SUMMARY_TOTALS,
+  "GET /api/usage": USAGE,
   "GET /api/claims": [
     SUMMARY,
     {
@@ -178,7 +180,7 @@ it("shows the agent's instructions with no way to edit them", async () => {
   render(<App />);
   expect(await screen.findByText("You are the agent.")).toBeDefined();
   expect(screen.queryByRole("textbox")).toBeNull();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
 });
 
 it("says when the instructions cannot load", async () => {
@@ -242,7 +244,7 @@ it("signs off a payout over the limit", async () => {
   };
   fireEvent.click(button);
   expect(await screen.findByText("HND-02")).toBeDefined();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
   const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
   expect(post?.[1]?.body).toBe(JSON.stringify({ handler_id: "HND-02" }));
 });
@@ -272,6 +274,6 @@ it.each(["waiting", "in_progress", "decided"])(
     });
     render(<App />);
     await screen.findByText("The claim");
-    expect(screen.queryByRole("button")).toBeNull();
+    expect(within(screen.getByRole("main")).queryByRole("button")).toBeNull();
   },
 );

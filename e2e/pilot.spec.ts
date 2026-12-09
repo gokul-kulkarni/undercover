@@ -56,7 +56,7 @@ test("a claim over the limit waits for sign-off, then is paid", async ({
 
   await expect(page.locator(".chip")).toHaveText("Decided");
   await expect(page.getByText("HND-03")).toBeVisible();
-  await expect(page.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(0);
 });
 
 test("the queue shows the decided claims", async ({ page }) => {
@@ -69,5 +69,5 @@ test("the instructions page is read only", async ({ page }) => {
   await page.goto("/#/instructions");
   await expect(page.getByText("You are the UnderCover Agent")).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
-  await expect(page.getByRole("button")).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("button")).toHaveCount(0);
 });

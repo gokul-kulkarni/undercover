@@ -3,6 +3,7 @@ import { ClaimPage } from "./ClaimPage";
 import { InstructionsPage } from "./InstructionsPage";
 import { QueuePage } from "./QueuePage";
 import { StatusBar } from "./StatusBar";
+import { TokenPanel } from "./TokenPanel";
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -53,6 +54,7 @@ export function App() {
         <span className="mono backend">Backend: {backend}</span>
       </header>
       <main>{page}</main>
+      <TokenPanel />
     </>
   );
 }
