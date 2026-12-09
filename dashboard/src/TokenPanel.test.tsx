@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { preciseMoney } from "./format";
 import { mockApi, USAGE } from "./testing";
@@ -20,6 +20,7 @@ it("shows tokens, cost, claims worked, averages and the estimate", async () => {
   expect(text).toContain("(15,659 in, 324 out)");
   expect(text).toContain("$0.00045");
   expect(text).toContain("Claims worked2");
+  expect(panel.tagName).toBe("ASIDE");
   expect(text).toContain("7,992 tokens, $0.00022");
   expect(text).toContain("about $0.0123");
 });
@@ -31,19 +32,6 @@ it("says there is no usage yet, instead of showing free-looking zeros", async ()
   render(<TokenPanel />);
   expect(await screen.findByText("No usage yet")).toBeDefined();
   expect(screen.queryByText("Cost so far")).toBeNull();
-});
-
-it("hides the numbers when collapsed and brings them back", async () => {
-  mockApi({ "GET /api/usage": USAGE });
-  render(<TokenPanel />);
-  expect(await screen.findByText("Cost so far")).toBeDefined();
-
-  fireEvent.click(screen.getByRole("button", { name: "Hide" }));
-  expect(screen.queryByText("Cost so far")).toBeNull();
-  expect(screen.getByText("Token economics")).toBeDefined();
-
-  fireEvent.click(screen.getByRole("button", { name: "Show" }));
-  expect(screen.getByText("Cost so far")).toBeDefined();
 });
 
 it("says when token costs cannot load", async () => {

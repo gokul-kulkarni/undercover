@@ -125,16 +125,6 @@ test("the queue shows the decided claims", async ({ page }) => {
   await expect(main.getByText("Waiting", { exact: true })).toHaveCount(23);
 });
 
-test("the token panel collapses and comes back", async ({ page }) => {
-  await page.goto("/");
-  const panel = tokenPanel(page);
-  await expect(panel).toContainText("Cost so far");
-  await panel.getByRole("button", { name: "Hide" }).click();
-  await expect(panel).not.toContainText("Cost so far");
-  await panel.getByRole("button", { name: "Show" }).click();
-  await expect(panel).toContainText("Cost so far");
-});
-
 test("the instructions page is read only", async ({ page }) => {
   await page.goto("/#/instructions");
   await expect(page.getByText("You are the UnderCover Agent")).toBeVisible();

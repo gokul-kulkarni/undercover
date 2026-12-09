@@ -99,6 +99,7 @@ main {
   grid-template-columns: minmax(0, 1fr);
   max-width: 64rem;
   margin: 0 auto;
+  padding-bottom: 5rem;
 }
 
 :where(.panel, .document) p {
@@ -349,67 +350,43 @@ select {
   background: var(--cerulean-deep);
 }
 
-.rail {
+.tokenbar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 1.5rem 1.5rem;
-}
-
-.token-panel {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 0.7rem 1.5rem;
   background: var(--panel);
-  border-radius: 1rem;
-  padding: 0.9rem 1.1rem;
+  box-shadow: 0 -0.25rem 1rem rgb(0 0 0 / 0.08);
   font-size: 0.9rem;
 }
 
-/* Wide screens: a left rail whose panel stays at the bottom of the window. */
-@media (min-width: 69rem) {
-  .shell {
-    max-width: 88rem;
-    grid-template-columns: 17.5rem minmax(0, 1fr);
-  }
-
-  .shell > .statusbar-wrap,
-  .shell > header {
-    grid-column: 1 / -1;
-  }
-
-  .shell > aside {
-    grid-column: 1;
-    grid-row: 3;
-  }
-
-  .shell > main {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .shell > aside .token-panel {
-    position: sticky;
-    bottom: 1.5rem;
-  }
-}
-
-.token-panel h2 {
+.tokenbar h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
-.token-panel p {
-  margin: 0.5rem 0 0;
-}
-
-.token-panel dl {
-  grid-template-columns: 6.5rem 1fr;
-  gap: 0.3rem 0.75rem;
-  margin-top: 0.6rem;
-}
-
-.token-head {
+.tokenbar dl {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+.tokenbar dl > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tokenbar dt {
+  color: var(--muted);
+}
+
+.tokenbar dd {
+  margin: 0;
 }
 
 button.quiet {
@@ -436,9 +413,20 @@ header {
     font-size: 1.1rem;
   }
 
-  main,
-  .rail {
+  main {
     padding-inline: 1rem;
+  }
+
+  .tokenbar {
+    padding-inline: 1rem;
+  }
+
+  .tokenbar .detail {
+    display: none;
+  }
+
+  .shell {
+    padding-bottom: 4rem;
   }
 
   .panel {

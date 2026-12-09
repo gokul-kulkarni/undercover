@@ -36,33 +36,42 @@ test("on a narrow screen the queue stacks into labelled rows", async ({
   );
 });
 
-test("on a wide screen the queue is a table and the token panel is a left rail", async ({
-  page,
-}) => {
+test("on a wide screen the queue is a table", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 800 });
   await open(page, "/#/");
   const cell = page.getByRole("main").locator("tbody td").first();
   await expect(cell).toHaveCSS("display", "table-cell");
   await expect(cell).toHaveCSS("white-space", "nowrap");
+});
 
-  await page.mouse.wheel(0, 400);
-  const boxes = await page.evaluate(() => {
-    const rect = (selector: string) => {
-      const box = document.querySelector(selector)?.getBoundingClientRect();
+test("the token bar is fixed to the bottom and never covers the last row", async ({
+  page,
+}) => {
+  for (const width of [375, 1200]) {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, "/#/");
+    await page.evaluate(() => {
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    await page.waitForFunction(
+      () =>
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 1,
+    );
+    const gap = await page.evaluate(() => {
+      const bar = document.querySelector(".tokenbar")?.getBoundingClientRect();
+      const rows = [...document.querySelectorAll("tbody tr")];
+      const last = rows.at(-1)?.getBoundingClientRect();
       return {
-        left: box?.left ?? 0,
-        right: box?.right ?? 0,
-        bottom: box?.bottom ?? 0,
+        barBottom: bar?.bottom ?? 0,
+        height: window.innerHeight,
+        barTop: bar?.top ?? 0,
+        lastBottom: last?.bottom ?? 0,
       };
-    };
-    return {
-      panel: rect(".token-panel"),
-      main: rect("main"),
-      height: window.innerHeight,
-    };
-  });
-  expect(boxes.panel.right).toBeLessThanOrEqual(boxes.main.left);
-  expect(boxes.panel.bottom).toBeLessThanOrEqual(boxes.height);
+    });
+    expect(gap.barBottom, String(width)).toBe(gap.height);
+    expect(gap.lastBottom, String(width)).toBeLessThanOrEqual(gap.barTop);
+  }
 });
 
 test("the status bar stays in view on wide screens and scrolls away on phones", async ({
