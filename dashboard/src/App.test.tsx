@@ -73,6 +73,17 @@ it("lists every claim in the queue with its status and decision", async () => {
   expect(within(rows[2]).getByText("Decided")).toBeDefined();
   expect(within(rows[2]).getByText("Approved")).toBeDefined();
   expect(within(rows[2]).getByText("$1,250.00")).toBeDefined();
+  const labels = [...rows[1].querySelectorAll("td")].map((cell) =>
+    cell.getAttribute("data-label"),
+  );
+  expect(labels).toEqual([
+    "Claim",
+    "Customer",
+    "Type",
+    "Claimed",
+    "Status",
+    "Decision",
+  ]);
 });
 
 it("says when the queue cannot load", async () => {

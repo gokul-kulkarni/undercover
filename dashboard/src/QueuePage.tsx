@@ -13,7 +13,7 @@ export function QueuePage() {
   return (
     <section className="panel">
       <h2>Claims queue</h2>
-      <table>
+      <table className="queue">
         <thead>
           <tr>
             <th>Claim</th>
@@ -27,16 +27,18 @@ export function QueuePage() {
         <tbody>
           {claims.map((claim) => (
             <tr key={claim.claim_id}>
-              <td className="mono">
+              <td className="mono" data-label="Claim">
                 <a href={`#/claims/${claim.claim_id}`}>{claim.claim_id}</a>
               </td>
-              <td>{claim.customer_name}</td>
-              <td>{words(claim.claim_type)}</td>
-              <td className="mono">{money(claim.amount_claimed)}</td>
-              <td>
+              <td data-label="Customer">{claim.customer_name}</td>
+              <td data-label="Type">{words(claim.claim_type)}</td>
+              <td className="mono" data-label="Claimed">
+                {money(claim.amount_claimed)}
+              </td>
+              <td data-label="Status">
                 <StatusChip status={claim.status} />
               </td>
-              <td>
+              <td data-label="Decision">
                 {claim.decision ? DECISION_LABELS[claim.decision] : ""}
                 {claim.payout ? (
                   <span className="mono"> {money(claim.payout)}</span>

@@ -370,3 +370,95 @@ button.quiet {
   padding: 0.15rem 0.7rem;
   font-size: 0.85rem;
 }
+
+header {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+@media (max-width: 45rem) {
+  header {
+    padding: 1rem 1rem 0.5rem;
+  }
+
+  .tagline {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 1.1rem;
+  }
+
+  main {
+    padding-inline: 1rem;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  dt {
+    margin-top: 0.6rem;
+  }
+
+  .token-panel dl {
+    grid-template-columns: 1fr;
+  }
+
+  table.queue thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table.queue,
+  table.queue tbody,
+  table.queue tr {
+    display: block;
+  }
+
+  table.queue tr {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem;
+    background: var(--stripe);
+  }
+
+  table.queue td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+    border-radius: 0;
+    text-align: right;
+  }
+
+  table.queue td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    text-align: left;
+  }
+}
+
+@media (pointer: coarse) {
+  nav a,
+  a.back,
+  table.queue td a {
+    display: inline-block;
+    padding-block: 0.7rem;
+  }
+
+  button,
+  select {
+    min-height: 2.75rem;
+  }
+
+  summary {
+    padding-block: 0.5rem;
+  }
+}

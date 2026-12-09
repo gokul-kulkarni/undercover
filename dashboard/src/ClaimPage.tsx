@@ -53,7 +53,9 @@ export function ClaimPage({ id }: Readonly<{ id: string }>) {
   return (
     <>
       <p>
-        <a href="#/">Back to the queue</a>
+        <a href="#/" className="back">
+          Back to the queue
+        </a>
       </p>
       <section className="panel">
         <h2>
