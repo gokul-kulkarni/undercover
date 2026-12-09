@@ -8,6 +8,7 @@ The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agen
   - Read operations: claims, policies, customers, plans, handlers, the policy wording and the agent's instructions (`backend/instructions.md`).
   - Write operations: start a claim, record a decision, pay, sign off, add and list steps.
   - Claim states: `waiting`, `in_progress`, `awaiting_sign_off`, `decided`.
+  - Insights: `GET /api/summary` (claims by state and decision, money paid and waiting for sign-off), `POST /api/claims/{id}/usage` (one model call's tokens and cost) and `GET /api/usage` (totals, per-claim averages and an estimate to clear the queue). The `usage` table is added to an existing database on start.
   - The sign-off rule: an approve over $1,000 goes to `awaiting_sign_off`, and `pay_claim` returns 409 until a handler signs off. `pay_claim` also returns 409 if the amount differs from the approved payout or the claim is already paid. Payments are recorded rows, not real payments.
 - `agent/`: `run(claim_id, thread_id)` works one claim with tools for the claim, policy, customer, decision and payment, all through the backend API. It gets its instructions and the policy wording from the backend and posts every tool call, result and its final message as steps. The claims manual is not used.
 - `dashboard/`: React, Vite and TypeScript, in the brand fonts and colors, light and dark.
