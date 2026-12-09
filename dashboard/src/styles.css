@@ -82,11 +82,23 @@ nav {
 }
 
 main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 0 1.5rem 16rem;
+  container: content / inline-size;
+  padding: 0 1.5rem 1.5rem;
   display: grid;
   gap: 1.25rem;
+  align-content: start;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+:where(.panel, .document) p {
+  max-width: 52ch;
+  text-wrap: pretty;
 }
 
 .panel {
@@ -130,7 +142,7 @@ table {
 
 th,
 td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.6rem;
   text-align: left;
   vertical-align: top;
 }
@@ -271,11 +283,16 @@ select {
 }
 
 .statusbar-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   padding: 0.75rem 1.5rem 0;
   background: var(--page);
+}
+
+@media (min-width: 45rem) {
+  .statusbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
 }
 
 .statusbar {
@@ -284,8 +301,6 @@ select {
   background: var(--panel);
   border-radius: 1rem;
   padding: 0.75rem 1.25rem;
-  max-width: 64rem;
-  margin: 0 auto;
 }
 
 .statusbar .states,
@@ -329,17 +344,46 @@ select {
   background: var(--cerulean);
 }
 
+.rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 1.5rem 1.5rem;
+}
+
 .token-panel {
-  position: fixed;
-  left: 1.5rem;
-  bottom: 1.5rem;
-  z-index: 10;
-  width: 22rem;
-  max-width: calc(100vw - 3rem);
   background: var(--panel);
   border-radius: 1rem;
   padding: 0.9rem 1.1rem;
   font-size: 0.9rem;
+}
+
+/* Wide screens: a left rail whose panel stays at the bottom of the window. */
+@media (min-width: 69rem) {
+  .shell {
+    max-width: 88rem;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+  }
+
+  .shell > .statusbar-wrap,
+  .shell > header {
+    grid-column: 1 / -1;
+  }
+
+  .shell > aside {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .shell > main {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .shell > aside .token-panel {
+    position: sticky;
+    bottom: 1.5rem;
+  }
 }
 
 .token-panel h2 {
@@ -387,7 +431,8 @@ header {
     font-size: 1.1rem;
   }
 
-  main {
+  main,
+  .rail {
     padding-inline: 1rem;
   }
 
@@ -403,11 +448,9 @@ header {
   dt {
     margin-top: 0.6rem;
   }
+}
 
-  .token-panel dl {
-    grid-template-columns: 1fr;
-  }
-
+@container content (max-width: 50rem) {
   table.queue thead {
     position: absolute;
     width: 1px;
@@ -430,6 +473,7 @@ header {
   }
 
   table.queue td {
+    white-space: normal;
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -438,7 +482,13 @@ header {
     text-align: right;
   }
 
+  table.queue td:empty {
+    display: none;
+  }
+
   table.queue td::before {
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 1rem;
     content: attr(data-label);
     color: var(--muted);
     text-align: left;
@@ -461,4 +511,9 @@ header {
   summary {
     padding-block: 0.5rem;
   }
+}
+
+td.mono,
+td[data-label="Decision"] {
+  white-space: nowrap;
 }

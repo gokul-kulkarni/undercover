@@ -40,7 +40,7 @@ export function App() {
   else if (claimId) page = <ClaimPage key={claimId} id={claimId} />;
 
   return (
-    <>
+    <div className="shell">
       <StatusBar />
       <header>
         <a href="#/" className="brand">
@@ -55,6 +55,6 @@ export function App() {
       </header>
       <main>{page}</main>
       <TokenPanel />
-    </>
+    </div>
   );
 }

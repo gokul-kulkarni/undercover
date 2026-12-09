@@ -49,21 +49,23 @@ export function TokenPanel() {
   else if (data) body = <Figures usage={data} />;
 
   return (
-    <aside className="token-panel" aria-label="Token economics">
-      <div className="token-head">
-        <h2>Token economics</h2>
-        <button
-          type="button"
-          className="quiet"
-          aria-expanded={open}
-          onClick={() => {
-            setOpen(!open);
-          }}
-        >
-          {open ? "Hide" : "Show"}
-        </button>
-      </div>
-      {open && body}
+    <aside className="rail" aria-label="Token economics">
+      <section className="token-panel">
+        <div className="token-head">
+          <h2>Token economics</h2>
+          <button
+            type="button"
+            className="quiet"
+            aria-expanded={open}
+            onClick={() => {
+              setOpen(!open);
+            }}
+          >
+            {open ? "Hide" : "Show"}
+          </button>
+        </div>
+        {open && body}
+      </section>
     </aside>
   );
 }
