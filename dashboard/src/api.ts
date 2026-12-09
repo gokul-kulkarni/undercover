@@ -93,10 +93,18 @@ export interface Step {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, init);
+  const response = await fetch(path, init).catch(() => {
+    throw new Error("the backend did not respond");
+  });
   if (!response.ok) {
-    const body = (await response.json()) as { detail: string };
-    throw new Error(body.detail);
+    const body = (await response.json().catch(() => null)) as {
+      detail?: unknown;
+    } | null;
+    throw new Error(
+      typeof body?.detail === "string"
+        ? body.detail
+        : `the backend returned ${String(response.status)}`,
+    );
   }
   return (await response.json()) as T;
 }

@@ -18,6 +18,7 @@ import {
 } from "./testing";
 
 beforeEach(() => {
+  vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
   window.location.hash = "";
 });
 

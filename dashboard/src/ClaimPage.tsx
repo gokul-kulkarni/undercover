@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { getClaim, listSteps, type Claim } from "./api";
 import { ClaimContext } from "./ClaimContext";
-import { DECISION_LABELS, money, words } from "./format";
+import { DECISION_LABELS, money, STATUS_LABELS, words } from "./format";
 import { SignOff } from "./SignOff";
 import { StatusChip } from "./StatusChip";
 import { StepsPanel } from "./StepsPanel";
@@ -44,7 +44,7 @@ export function ClaimPage({ id }: Readonly<{ id: string }>) {
   if (error)
     return (
       <p className="notice">
-        Could not load {id}: {error}
+        Could not load {id}: {error}. Trying again every few seconds.
       </p>
     );
   if (!data) return <p className="notice">Loading {id}</p>;
@@ -56,6 +56,10 @@ export function ClaimPage({ id }: Readonly<{ id: string }>) {
         <a href="#/" className="back">
           Back to the queue
         </a>
+      </p>
+      <p className="sr-only" role="status">
+        {STATUS_LABELS[claim.status]}
+        {claim.decision && `, ${DECISION_LABELS[claim.decision]}`}
       </p>
       <section className="panel">
         <h2>

@@ -1,16 +1,20 @@
 import { useState } from "react";
 import { listHandlers, signOff, type Claim } from "./api";
 import { money } from "./format";
+import { LoadError } from "./LoadError";
 import { useLoad } from "./useLoad";
 
 export function SignOff({
   claim,
   onDone,
 }: Readonly<{ claim: Claim; onDone: () => void }>) {
-  const { data: handlers } = useLoad(listHandlers);
+  const { data: handlers, error: loadError, reload } = useLoad(listHandlers);
   const [chosen, setChosen] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  if (loadError && !handlers) {
+    return <LoadError what="the handlers" error={loadError} retry={reload} />;
+  }
   if (!handlers || claim.payout === null) return null;
 
   const approvers = handlers.filter((h) => h.can_approve_over_limit);
@@ -48,7 +52,11 @@ export function SignOff({
       <button type="button" disabled={busy} onClick={submit}>
         Sign off and pay {money(claim.payout)}
       </button>
-      {error && <span className="error">{error}</span>}
+      {error && (
+        <span className="error" role="alert">
+          {error}
+        </span>
+      )}
     </div>
   );
 }

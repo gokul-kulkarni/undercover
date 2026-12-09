@@ -28,15 +28,17 @@ export function StepsPanel({ steps }: Readonly<{ steps: Step[] }>) {
   return (
     <section className="panel">
       <h2>What the agent did</h2>
-      {steps.length === 0 ? (
-        <p className="muted">No steps yet.</p>
-      ) : (
-        <ol className="steps">
-          {steps.map((step) => (
-            <StepLine key={step.id} step={step} />
-          ))}
-        </ol>
-      )}
+      <div role="log" aria-label="Agent steps">
+        {steps.length === 0 ? (
+          <p className="muted">No steps yet.</p>
+        ) : (
+          <ol className="steps">
+            {steps.map((step) => (
+              <StepLine key={step.id} step={step} />
+            ))}
+          </ol>
+        )}
+      </div>
     </section>
   );
 }

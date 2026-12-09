@@ -13,6 +13,14 @@ const ORDER: Status[] = [
 export function StatusBar() {
   const { data, error } = useLoad(getSummary, REFRESH_MS);
 
+  const spoken =
+    data && !error
+      ? ORDER.map(
+          (status) =>
+            `${String(data.by_status[status])} ${STATUS_LABELS[status]}`,
+        ).join(", ")
+      : "";
+
   let content = <span className="muted">Loading claim status</span>;
   if (error) {
     content = <span className="muted">Claim status is unavailable.</span>;
@@ -37,7 +45,7 @@ export function StatusBar() {
               key={status}
               className={`segment ${status}`}
               style={{
-                width: `${String((data.by_status[status] / data.total) * 100)}%`,
+                width: `${String(data.total ? (data.by_status[status] / data.total) * 100 : 0)}%`,
               }}
             />
           ))}
@@ -65,6 +73,9 @@ export function StatusBar() {
     <div className="statusbar-wrap">
       <section className="statusbar" aria-label="Claim status">
         {content}
+        <p className="sr-only" role="status">
+          {spoken}
+        </p>
       </section>
     </div>
   );

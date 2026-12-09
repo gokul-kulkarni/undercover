@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { getCustomer, getPolicy, type Claim } from "./api";
 import { money, words } from "./format";
+import { LoadError } from "./LoadError";
 import { useLoad } from "./useLoad";
 
 export function ClaimContext({ claim }: Readonly<{ claim: Claim }>) {
@@ -9,9 +10,12 @@ export function ClaimContext({ claim }: Readonly<{ claim: Claim }>) {
       Promise.all([getPolicy(claim.policy_id), getCustomer(claim.customer_id)]),
     [claim.policy_id, claim.customer_id],
   );
-  const { data, error } = useLoad(load);
-  if (error)
-    return <p className="notice">Could not load the policy: {error}</p>;
+  const { data, error, reload } = useLoad(load);
+  if (error) {
+    return (
+      <LoadError what="the policy and customer" error={error} retry={reload} />
+    );
+  }
   if (!data) return null;
   const [policy, customer] = data;
 

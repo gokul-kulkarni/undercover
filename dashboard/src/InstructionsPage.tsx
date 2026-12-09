@@ -1,9 +1,12 @@
 import { getInstructions } from "./api";
+import { LoadError } from "./LoadError";
 import { useLoad } from "./useLoad";
 
 export function InstructionsPage() {
-  const { data, error } = useLoad(getInstructions);
-  if (error) return <p className="notice">Could not load: {error}</p>;
+  const { data, error, reload } = useLoad(getInstructions);
+  if (error) {
+    return <LoadError what="the instructions" error={error} retry={reload} />;
+  }
   if (!data) return <p className="notice">Loading the instructions</p>;
 
   return (

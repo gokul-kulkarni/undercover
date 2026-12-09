@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ClaimPage } from "./ClaimPage";
 import { InstructionsPage } from "./InstructionsPage";
 import { QueuePage } from "./QueuePage";
 import { StatusBar } from "./StatusBar";
 import { TokenPanel } from "./TokenPanel";
+import { useDocumentTitle } from "./useDocumentTitle";
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -36,8 +37,24 @@ export function App() {
   const claimId = /^#\/claims\/(.+)$/.exec(hash)?.[1];
 
   let page = <QueuePage />;
-  if (hash === "#/instructions") page = <InstructionsPage />;
-  else if (claimId) page = <ClaimPage key={claimId} id={claimId} />;
+  let title = "Claims queue";
+  if (hash === "#/instructions") {
+    page = <InstructionsPage />;
+    title = "Agent instructions";
+  } else if (claimId) {
+    page = <ClaimPage key={claimId} id={claimId} />;
+    title = `Claim ${claimId}`;
+  }
+  useDocumentTitle(`${title} | UnderCover`);
+
+  const mainRef = useRef<HTMLElement>(null);
+  const shownHash = useRef(hash);
+  useEffect(() => {
+    if (shownHash.current === hash) return;
+    shownHash.current = hash;
+    window.scrollTo(0, 0);
+    mainRef.current?.focus({ preventScroll: true });
+  }, [hash]);
 
   return (
     <div className="shell">
@@ -53,7 +70,9 @@ export function App() {
         </nav>
         <span className="mono backend">Backend: {backend}</span>
       </header>
-      <main>{page}</main>
+      <main ref={mainRef} tabIndex={-1}>
+        {page}
+      </main>
       <TokenPanel />
     </div>
   );
