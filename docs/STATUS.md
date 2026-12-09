@@ -17,7 +17,7 @@ The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agen
   - `#/`: the queue, refreshed every 3 seconds.
   - `#/claims/CLM-1001`: the full claim, the agent's decision and reasons, its steps (polled every 2 seconds while the claim is waiting or in progress), and the policy and customer. A claim waiting for sign-off has a handler picker and a sign-off button.
   - `#/instructions`: the agent's instructions, read only.
-- `e2e/`: Playwright tests on their own ports (backend 8100, stub agent service 8101, dashboard 5174) and a temporary database, so they never touch your dev data. The stub service in `e2e/stub_service.py` works a claim with a scripted model that approves and then tries to pay.
+- `e2e/`: Playwright tests on their own ports (backend 8100, stub agent service 8101, dashboard 5174) and a temporary database, so they never touch your dev data. The stub service in `e2e/stub_service.py` works a claim with a scripted model that approves and then tries to pay, and reports fixed token usage and cost so the tests can check the status bar and the token panel to the cent.
 
 ## Commands
 
@@ -30,6 +30,7 @@ The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agen
 
 ## Known limits
 
+- Cost comes from OpenRouter's response. If a model stops returning it, the panel shows 0 cost with the right tokens. Claims worked before usage was recorded are not in the token economics.
 - The agent works out payouts itself, and a model can get the arithmetic wrong. Checking it against the handlers' decisions comes later.
 - A run that fails partway leaves its claim `in_progress`. Rebuild the database to start over.
 - No sign-in: anyone can sign off as any handler who can approve over the limit.

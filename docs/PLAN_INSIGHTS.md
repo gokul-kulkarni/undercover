@@ -77,12 +77,12 @@ Build: a `TokenPanel` component fixed at the bottom left, with a collapse button
 
 Build: the Playwright tests, the stub service changes and the documents.
 
-- [ ] The e2e stub service's scripted replies carry token usage and a cost, so the panel has numbers to show.
-- [ ] A Playwright test shows the status bar counts before any agent run (25 waiting, 0 everything else), and after a stub run on a claim under the limit and one over it (decided 1, waiting for sign-off 1), then after the browser sign-off (decided 2).
-- [ ] A Playwright test shows the token panel says "No usage yet" before a run, then shows the stub's exact token totals and cost after it.
-- [ ] `docs/STATUS.md` describes the bar, the panel, the three new operations and how the cost is measured. The README section still matches.
-- [ ] `npm run check` passes: ruff, pyright, pytest with 80% coverage, ESLint, Prettier, tsc, vitest with 80% coverage and Playwright. I'll report the output.
-- [ ] No threshold lowered, no rule disabled, no file excluded, no `--no-verify`.
+- [x] The e2e stub service's scripted replies carry token usage and a cost, so the panel has numbers to show.
+- [x] A Playwright test shows the status bar counts before any agent run (25 waiting, 0 everything else), and after a stub run on a claim under the limit and one over it (decided 1, waiting for sign-off 1), then after the browser sign-off (decided 2).
+- [x] A Playwright test shows the token panel says "No usage yet" before a run, then shows the stub's exact token totals and cost after it.
+- [x] `docs/STATUS.md` describes the bar, the panel, the three new operations and how the cost is measured. The README section still matches.
+- [x] `npm run check` passes: ruff, pyright, pytest with 80% coverage, ESLint, Prettier, tsc, vitest with 80% coverage and Playwright. I'll report the output.
+- [x] No threshold lowered, no rule disabled, no file excluded, no `--no-verify`.
 
 ## Risks
 
