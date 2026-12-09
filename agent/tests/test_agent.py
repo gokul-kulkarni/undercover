@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage
 
 from agent import __main__ as cli
 from agent import client, main
+from backend import db
 from backend.main import app
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
@@ -145,3 +146,87 @@ def test_model_name(monkeypatch):
     assert main.model().model_name == "openai/gpt-6-luna"
     monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+
+
+def test_model_asks_openrouter_for_cost(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    assert main.model().extra_body == {"usage": {"include": True}}
+
+
+def reply(*tool_calls, tokens=(0, 0), cost=None, final=False):
+    usage = {
+        "input_tokens": tokens[0],
+        "output_tokens": tokens[1],
+        "total_tokens": sum(tokens),
+    }
+    metadata = {"model_name": "stub/model", "token_usage": {}}
+    if cost is not None:
+        metadata["token_usage"] = {"cost": cost}
+    calls = [
+        {"name": name, "args": args, "id": str(i)}
+        for i, (name, args) in enumerate(tool_calls)
+    ]
+    return AIMessage(
+        content="Done." if final else "",
+        tool_calls=calls,
+        usage_metadata=usage,
+        response_metadata=metadata,
+    )
+
+
+def usage_rows():
+    conn = db.connect()
+    try:
+        rows = conn.execute("SELECT * FROM usage ORDER BY id").fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        conn.close()
+
+
+def test_every_model_call_records_its_usage():
+    script = [
+        reply(("get_claim", {"claim_id": "CLM-1001"}), tokens=(1000, 50), cost=0.004),
+        reply(decision("CLM-1001", 120.0), tokens=(1500, 80), cost=0.006),
+        reply(final=True, tokens=(1600, 20), cost=0.005),
+    ]
+    main.run("CLM-1001", "t9", StubModel(messages=iter(script)))
+    rows = usage_rows()
+    assert [(r["input_tokens"], r["output_tokens"], r["cost"]) for r in rows] == [
+        (1000, 50, 0.004),
+        (1500, 80, 0.006),
+        (1600, 20, 0.005),
+    ]
+    assert {(r["claim_id"], r["thread_id"], r["model"]) for r in rows} == {
+        ("CLM-1001", "t9", "stub/model")
+    }
+    assert len(steps("CLM-1001")) > 0
+    usage = client.call("GET", "/api/usage")
+    assert usage["total_tokens"] == 4250
+    assert usage["cost"] == pytest.approx(0.015)
+
+
+def test_a_reply_with_tokens_but_no_cost_records_zero():
+    script = [reply(final=True, tokens=(10, 5))]
+    main.run("CLM-1001", "t1", StubModel(messages=iter(script)))
+    assert [(r["input_tokens"], r["cost"]) for r in usage_rows()] == [(10, 0)]
+
+
+def test_a_reply_with_no_usage_at_all_records_zeros():
+    main.run("CLM-1001", "t1", stub(final="Done."))
+    assert [(r["input_tokens"], r["output_tokens"]) for r in usage_rows()] == [(0, 0)]
+
+
+def test_a_claim_blocked_at_sign_off_still_records_usage():
+    script = [
+        reply(decision("CLM-1001", 1250.0), tokens=(900, 60), cost=0.003),
+        reply(
+            ("pay_claim", {"claim_id": "CLM-1001", "amount": 1250.0}),
+            tokens=(950, 10),
+            cost=0.002,
+        ),
+        reply(final=True, tokens=(980, 15), cost=0.002),
+    ]
+    main.run("CLM-1001", "t1", StubModel(messages=iter(script)))
+    assert claim("CLM-1001")["status"] == "awaiting_sign_off"
+    assert len(usage_rows()) == 3
+    assert any("needs sign-off" in s["content"] for s in steps("CLM-1001"))

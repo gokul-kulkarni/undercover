@@ -44,12 +44,12 @@ Build: the `usage` table, `add_usage`, `get_summary` and `get_usage`.
 
 Build: a callback that posts each model call's tokens, model name and cost, and the request for cost from OpenRouter.
 
-- [ ] `model()` asks OpenRouter to include cost in its responses. The existing model-name test still passes, and a test checks the setting.
-- [ ] A stub-model test where each scripted reply carries `usage_metadata` and a cost ends with one usage row per model call, with the right tokens, model and cost.
-- [ ] A stub reply with tokens but no cost is recorded with cost 0, tested.
-- [ ] A test shows the usage rows and the steps are both recorded for the same run, and that a claim blocked at the sign-off still records its usage.
-- [ ] No test calls a real model, and coverage on `agent/` stays at 80% or more.
-- [ ] With the real key, `uv run -m agent CLM-1008` leaves usage rows whose tokens and cost are above zero, and `curl localhost:8000/api/usage` shows totals equal to the sum of those rows. I'll show the output. If the free tier rate limit stops the run I'll say so.
+- [x] `model()` asks OpenRouter to include cost in its responses. The existing model-name test still passes, and a test checks the setting.
+- [x] A stub-model test where each scripted reply carries `usage_metadata` and a cost ends with one usage row per model call, with the right tokens, model and cost.
+- [x] A stub reply with tokens but no cost is recorded with cost 0, tested.
+- [x] A test shows the usage rows and the steps are both recorded for the same run, and that a claim blocked at the sign-off still records its usage.
+- [x] No test calls a real model, and coverage on `agent/` stays at 80% or more.
+- [x] With the real key, `uv run -m agent CLM-1008` leaves usage rows whose tokens and cost are above zero, and `curl localhost:8000/api/usage` shows totals equal to the sum of those rows. I'll show the output. If the free tier rate limit stops the run I'll say so.
 
 ## Phase 3: The status bar
 
