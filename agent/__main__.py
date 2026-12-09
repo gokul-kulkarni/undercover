@@ -18,8 +18,18 @@ def main(argv: list[str]) -> None:
     else:
         claims = call("GET", "/api/claims")
         claim_ids = [c["claim_id"] for c in claims if c["status"] == "waiting"]
+    failed = []
     for claim_id in claim_ids:
-        print(f"{claim_id}: {run(claim_id, f'{claim_id}-{uuid.uuid4().hex[:8]}')}\n")
+        try:
+            print(
+                f"{claim_id}: {run(claim_id, f'{claim_id}-{uuid.uuid4().hex[:8]}')}\n"
+            )
+        except Exception as error:  # noqa: BLE001 - one claim must not stop the queue
+            failed.append(claim_id)
+            print(f"{claim_id}: FAILED, {type(error).__name__}: {error}\n")
+    if failed:
+        print(f"Claims that did not finish: {', '.join(failed)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

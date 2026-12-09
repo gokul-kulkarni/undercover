@@ -230,3 +230,25 @@ def test_a_claim_blocked_at_sign_off_still_records_usage():
     assert claim("CLM-1001")["status"] == "awaiting_sign_off"
     assert len(usage_rows()) == 3
     assert any("needs sign-off" in s["content"] for s in steps("CLM-1001"))
+
+
+def test_model_retries_rate_limits(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    assert main.model().max_retries == main.MAX_RETRIES
+
+
+def test_cli_carries_on_after_a_failed_claim(monkeypatch, capsys):
+    def flaky(claim_id, thread_id):
+        if claim_id == "CLM-1002":
+            raise RuntimeError("429 rate limited")
+        return f"ran {claim_id}"
+
+    monkeypatch.setattr(cli, "run", flaky)
+    with pytest.raises(SystemExit) as exit_info:
+        cli.main(["CLM-1001", "CLM-1002", "CLM-1003"])
+    out = capsys.readouterr().out
+    assert exit_info.value.code == 1
+    assert "CLM-1001: ran CLM-1001" in out
+    assert "CLM-1002: FAILED, RuntimeError: 429 rate limited" in out
+    assert "CLM-1003: ran CLM-1003" in out
+    assert "Claims that did not finish: CLM-1002" in out

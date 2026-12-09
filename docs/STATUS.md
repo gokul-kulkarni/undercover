@@ -34,3 +34,4 @@ The claims pilot is built (`docs/PLAN.md`, all phases done). The UnderCover Agen
 - The agent works out payouts itself, and a model can get the arithmetic wrong. Checking it against the handlers' decisions comes later.
 - A run that fails partway leaves its claim `in_progress`. Rebuild the database to start over.
 - No sign-in: anyone can sign off as any handler who can approve over the limit.
+- A rate-limited model call is retried up to 8 times with waits. If a claim still fails, `uv run -m agent` prints the error, carries on with the rest and exits 1 listing the failures. A failed claim stays in progress, because there is no endpoint to put it back; reset it in the database.
