@@ -53,4 +53,4 @@ An AI agent decides claims end to end, and people gate the money. The backend, n
 5. The pilot stays honest about its limits: no sign-in, no real payments, and no claim of accuracy until it has been measured against the handlers.
 
 ## Accessibility & Inclusion
-WCAG AA is required: 4.5:1 text contrast for body text and keyboard access to every control. Known conflict: `docs/BRAND.md` pins white text on Cerulean (#118ab2), which measures 4.0:1, just under AA for small text. Treat this as a decision to raise, not a license to ignore either rule.
+WCAG AA is required: 4.5:1 text contrast for body text and keyboard access to every control. Resolved conflict: `docs/BRAND.md` pins white text on Cerulean (#118ab2), which measures 3.96:1, just under AA for small text. The dashboard keeps the brand hue but uses a darker Cerulean (#0f7b9e, 4.83:1 with white) wherever white text sits on it, such as the Decided chip. Error text on light surfaces uses a darker Raspberry (#d81342). `docs/BRAND.md` itself is unchanged and is the customer's document, so the customer should confirm this adjustment.

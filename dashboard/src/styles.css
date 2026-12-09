@@ -3,6 +3,9 @@
   --marigold: #ffc145;
   --coral: #f78c6b;
   --cerulean: #118ab2;
+  /* Brand Cerulean with white text is 3.96:1; this shade is 4.83:1. */
+  --cerulean-deep: #0f7b9e;
+  --on-info: #ffffff;
   --raspberry: #ef476f;
   --midnight: #073b4c;
   --sea-mist: #cdd8db;
@@ -14,6 +17,7 @@
   --muted: #4a6a75;
   --accent-text: #087a60;
   --link: #0d6f8e;
+  --error: #d81342;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +29,7 @@
     --muted: #8fa5ac;
     --accent-text: #4de8c0;
     --link: #5cc4e4;
+    --error: var(--raspberry);
   }
 }
 
@@ -187,8 +192,8 @@ tbody tr:nth-child(odd) > :last-child {
 }
 
 .chip.decided {
-  background: var(--cerulean);
-  color: #ffffff;
+  background: var(--cerulean-deep);
+  color: var(--on-info);
 }
 
 .verdict {
@@ -255,7 +260,7 @@ select {
 }
 
 .error {
-  color: var(--raspberry);
+  color: var(--error);
 }
 
 .steps {
@@ -341,7 +346,7 @@ select {
 }
 
 .segment.decided {
-  background: var(--cerulean);
+  background: var(--cerulean-deep);
 }
 
 .rail {
